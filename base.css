@@ -1,0 +1,392 @@
+/* ============================================================
+   BASE.CSS — единый каркас всех страниц
+   Подключать ПОСЛЕ theme.css
+   ============================================================ */
+
+/* ===== СБРОС ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+img { display: block; max-width: 100%; height: auto; }
+
+/* ===== БАЗА ===== */
+body {
+    font-family: 'Roboto Condensed', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    padding: 16px;
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.4s ease, color 0.35s ease;
+}
+
+/* ===== КОНТЕЙНЕР ===== */
+.container {
+    max-width: 580px;
+    width: 100%;
+    margin: auto;
+    background: var(--card);
+    border-radius: 32px;
+    padding: 24px 20px 32px;
+    box-shadow:
+        0 20px 50px -16px var(--card-shadow),
+        0 4px 14px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 var(--card-border, rgba(255,255,255,0.05));
+    transition: box-shadow 0.35s ease, background-color 0.35s ease;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+.container::before {
+    content: "";
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, var(--accent-soft), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+.container > * { position: relative; z-index: 1; }
+.container:hover {
+    box-shadow:
+        0 28px 60px -16px var(--card-shadow-hover),
+        0 6px 18px rgba(0, 0, 0, 0.12),
+        inset 0 1px 0 var(--card-border, rgba(255,255,255,0.05));
+}
+
+/* ===== АНИМАЦИЯ ПОЯВЛЕНИЯ ===== */
+.fade-item {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+    transition:
+        opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fade-item.visible { opacity: 1; transform: translateY(0) scale(1); }
+.fade-item:not(.visible) { will-change: opacity, transform; }
+
+.fade-item:nth-child(1)  { transition-delay: 0.03s; }
+.fade-item:nth-child(2)  { transition-delay: 0.08s; }
+.fade-item:nth-child(3)  { transition-delay: 0.13s; }
+.fade-item:nth-child(4)  { transition-delay: 0.18s; }
+.fade-item:nth-child(5)  { transition-delay: 0.23s; }
+.fade-item:nth-child(6)  { transition-delay: 0.28s; }
+.fade-item:nth-child(7)  { transition-delay: 0.33s; }
+.fade-item:nth-child(8)  { transition-delay: 0.38s; }
+.fade-item:nth-child(9)  { transition-delay: 0.43s; }
+.fade-item:nth-child(10) { transition-delay: 0.48s; }
+.fade-item:nth-child(11) { transition-delay: 0.53s; }
+.fade-item:nth-child(12) { transition-delay: 0.58s; }
+
+/* ============================================================
+   ЕДИНАЯ КНОПКА «НАЗАД» (.back-button)
+   ============================================================ */
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 18px;
+    line-height: 1;
+    flex-shrink: 0;
+    padding: 0;
+    transition: background 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.2s ease;
+}
+.back-button:hover {
+    background: var(--surface-hover);
+    color: var(--accent-strong);
+    transform: scale(1.06);
+}
+.back-button:active { transform: scale(0.96); }
+.back-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ============================================================
+   ЕДИНАЯ ШАПКА ПОДСТРАНИЦЫ (назад + h1 + тема)
+   ============================================================ */
+.page-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--divider);
+    flex-wrap: wrap;
+}
+.page-header.no-title { justify-content: space-between; }
+.page-header h1 {
+    flex: 1;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    line-height: 1.2;
+    color: var(--text);
+}
+
+/* ============================================================
+   ВЕРХНЯЯ ПАНЕЛЬ (главная / подстраницы без h1)
+   ============================================================ */
+.top-bar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    min-height: 44px;
+}
+
+/* ============================================================
+   ПРИВЕТСТВИЕ (главная)
+   ============================================================ */
+.greeting {
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--divider);
+}
+.greeting-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.project-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent);
+    flex-shrink: 0;
+    box-shadow: 0 6px 16px var(--accent-soft);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.project-avatar:hover {
+    transform: scale(1.06) rotate(-3deg);
+    box-shadow: 0 10px 22px rgba(255, 136, 194, 0.35);
+}
+.greeting h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    line-height: 1.2;
+    color: var(--text);
+}
+
+/* ============================================================
+   ЕДИНЫЕ КНОПКИ-ССЫЛКИ НА РАЗДЕЛЫ (.section-button)
+   ============================================================ */
+.section-button {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background 0.25s ease,
+                transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.3s ease,
+                border-color 0.25s ease;
+}
+.section-button:hover {
+    background: var(--surface-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px var(--accent-soft);
+    border-color: var(--accent);
+}
+.section-button:active { transform: translateY(0); }
+.section-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+.section-button .icon-wrap {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+.section-button:hover .icon-wrap {
+    background: var(--accent);
+    color: #ffffff;
+}
+.section-button .btn-label { flex: 1; }
+.section-button .btn-arrow {
+    color: var(--text-muted);
+    font-size: 14px;
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+.section-button:hover .btn-arrow {
+    transform: translateX(4px);
+    color: var(--accent-strong);
+}
+
+/* ============================================================
+   ЕДИНАЯ КНОПКА «НА ГЛАВНУЮ» (.home-button)
+   ============================================================ */
+.home-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.25s ease,
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+.home-button:hover {
+    background: var(--accent-strong);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px var(--accent-soft);
+}
+.home-button:active { transform: translateY(0) scale(0.98); }
+.home-button:focus-visible {
+    outline: 2px solid var(--accent-strong);
+    outline-offset: 2px;
+}
+.home-button i { font-size: 16px; line-height: 1; }
+
+/* ============================================================
+   НИЖНЯЯ КНОПКА «ВЕРНУТЬСЯ» (для статей, служебное)
+   ============================================================ */
+.nav-back {
+    text-align: center;
+    margin-top: 24px;
+}
+.nav-back a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    background: var(--surface);
+    border-radius: 40px;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    border: 1px solid var(--surface-border);
+    transition: background 0.2s, transform 0.2s;
+}
+.nav-back a:hover { background: var(--surface-hover); transform: scale(1.02); }
+
+/* ============================================================
+   TOAST (уведомление о копировании)
+   ============================================================ */
+.toast {
+    position: fixed;
+    bottom: 30px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--toast-bg);
+    color: var(--toast-text);
+    padding: 12px 28px;
+    border-radius: 40px;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 999;
+    pointer-events: none;
+    white-space: nowrap;
+    backdrop-filter: blur(6px);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ============================================================
+   КНОПКА «НАВЕРХ» (.to-top)
+   ============================================================ */
+.to-top {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 20px var(--accent-soft);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px) scale(0.9);
+    transition: opacity 0.3s ease,
+                transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0.3s ease,
+                background 0.2s ease;
+    z-index: 50;
+}
+.to-top.show { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+.to-top:hover { background: var(--accent-strong); transform: scale(1.08); }
+.to-top:active { transform: scale(0.96); }
+
+/* ============================================================
+   АДАПТИВ
+   ============================================================ */
+@media (max-width: 500px) {
+    body { padding: 12px; }
+    .container { padding: 18px 14px 24px; border-radius: 24px; }
+    .page-header h1 { font-size: 24px; }
+    .greeting h1 { font-size: 24px; }
+    .project-avatar { width: 52px; height: 52px; }
+    .section-button { padding: 12px 14px; gap: 12px; }
+    .toast { font-size: 14px; padding: 10px 20px; white-space: normal; max-width: 90%; }
+    .to-top {
+        right: 14px;
+        bottom: 14px;
+    }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+    .fade-item { opacity: 1; transform: none; }
+    /* Отключаем и «темный» переход в theme.css */
+    html.theme-transition,
+    html.theme-transition * {
+        transition: none !important;
+    }
+}
