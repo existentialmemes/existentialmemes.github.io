@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <meta name="theme-color" content="#FF88C2" />
+
+    <title>Информация о 当 — Экзистенциальные мемы</title>
+    <meta name="description" content="Информация о 当: символ вселенской мудрости, момент, настоящий миг, «быть, являться, предназначаться»." />
+    <meta property="og:site_name" content="Экзистенциальные мемы" />
+    <meta property="og:title" content="Информация о 当" />
+    <meta property="og:description" content="当 — символ вселенской мудрости. Добавь 当 в свой никнейм." />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ru_RU" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Информация о 当",
+      "inLanguage": "ru",
+      "isPartOf": { "@type": "WebSite", "name": "Экзистенциальные мемы", "url": "https://existentialmemes.github.io/" }
+    }
+    </script>
+
+    <!-- FAVICON -->
+    <link rel="icon" href="https://i.pinimg.com/280x280_RS/f2/0a/17/f20a1738866cab48647ec757ef4e18cd.jpg" type="image/jpeg" />
+    <link rel="shortcut icon" href="https://i.pinimg.com/280x280_RS/f2/0a/17/f20a1738866cab48647ec757ef4e18cd.jpg" type="image/jpeg" />
+    <link rel="apple-touch-icon" href="https://i.pinimg.com/280x280_RS/f2/0a/17/f20a1738866cab48647ec757ef4e18cd.jpg" />
+
+    <!-- ГЛОБАЛЬНЫЕ СТИЛИ (пути — см. инструкцию под кодом) -->
+    <link rel="stylesheet" href="../theme.css" />
+    <link rel="stylesheet" href="../base.css" />
+    <script src="../theme.js"></script>
+
+    <!-- ИКОНКИ + ШРИФТ -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+    /* ============================================================
+       ИНФОРМАЦИЯ О 当 — уникальные стили поверх base.css
+       .container, .top-bar, .back-button, .theme-toggle,
+       .home-button, .toast, .fade-item — из base.css
+       ============================================================ */
+
+    .top-bar.with-back { justify-content: space-between; }
+
+    /* ===== ЗАГОЛОВОК ===== */
+    .glyph-header {
+        margin-bottom: 22px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--divider);
+    }
+    .glyph-header h1 {
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: -0.3px;
+        color: var(--text);
+    }
+
+    /* ===== HERO-БЛОК С ЭМБЛЕМОЙ 当 ===== */
+    .glyph-hero {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        background: var(--surface);
+        border: 1px solid var(--surface-border);
+        border-radius: 16px;
+        padding: 18px;
+        margin-bottom: 22px;
+    }
+    .glyph-hero h2 {
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 1.3;
+        color: var(--text);
+        flex: 1 1 180px;
+        min-width: 0;
+    }
+
+    /* ===== КЛИКАБЕЛЬНЫЙ СИМВОЛ 当 ===== */
+    .glyph {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: inherit;
+        font-weight: inherit;
+        font-size: inherit;
+        line-height: 1;
+        color: var(--accent-strong);
+        background: var(--accent-soft);
+        border: 1px solid transparent;
+        border-radius: 8px;
+        padding: 2px 5px;
+        margin: 0 1px;
+        cursor: pointer;
+        vertical-align: baseline;
+        transition: background 0.2s ease,
+                    color 0.2s ease,
+                    transform 0.15s ease;
+        -webkit-appearance: none;
+        appearance: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+    .glyph:hover {
+        background: var(--accent);
+        color: #ffffff;
+    }
+    .glyph:active { transform: scale(0.94); }
+    .glyph:focus-visible {
+        outline: 2px solid var(--accent-strong);
+        outline-offset: 2px;
+    }
+
+    /* Глиф внутри H1 */
+    .glyph--h1 {
+        font-size: inherit;
+        padding: 3px 7px;
+        border-radius: 10px;
+    }
+
+    /* Глиф-эмблема в hero */
+    .glyph-emblem {
+        width: 88px;
+        height: 88px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #ffffff;
+        font-size: 44px;
+        font-weight: 700;
+        padding: 0;
+        margin: 0;
+        flex-shrink: 0;
+        box-shadow: 0 8px 20px var(--card-shadow);
+        transition: background 0.25s ease,
+                    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 0.3s ease;
+    }
+    .glyph-emblem:hover {
+        background: var(--accent-strong);
+        color: #ffffff;
+        transform: translateY(-2px) scale(1.04);
+        box-shadow: 0 12px 26px var(--card-shadow-hover);
+    }
+
+    /* ===== ОСНОВНОЙ ТЕКСТ ===== */
+    .glyph-text {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 18px;
+    }
+    .glyph-text p {
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--text-soft);
+        margin: 0;
+    }
+    .glyph-text strong {
+        color: var(--text-strong);
+        font-weight: 700;
+    }
+
+    /* ===== АКЦЕНТНАЯ ЦИТАТА ===== */
+    .glyph-quote {
+        background: var(--surface);
+        border: 1px solid var(--surface-border);
+        border-left: 4px solid var(--accent);
+        border-radius: 16px;
+        padding: 16px 18px;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.6;
+        color: var(--text);
+        margin-bottom: 18px;
+    }
+
+    /* ===== ПОДСКАЗКА ПРО КОПИРОВАНИЕ ===== */
+    .copy-hint {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-align: center;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--text-muted);
+        padding: 4px 0 0;
+    }
+    .copy-hint i {
+        color: var(--accent);
+        font-size: 14px;
+        flex-shrink: 0;
+    }
+
+    /* ===== ОБЁРТКА «НА ГЛАВНУЮ» ===== */
+    .home-button-wrap {
+        display: flex;
+        justify-content: center;
+        margin-top: 24px;
+    }
+
+    /* ===== АДАПТИВ ===== */
+    @media (max-width: 500px) {
+        .glyph-header h1 { font-size: 24px; }
+        .glyph-hero { gap: 12px; padding: 14px; }
+        .glyph-hero h2 { font-size: 20px; }
+        .glyph-emblem { width: 72px; height: 72px; font-size: 36px; }
+        .glyph-text p,
+        .glyph-quote { font-size: 15px; }
+        .copy-hint { font-size: 13px; }
+    }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ===== ШАПКА: НАЗАД + ТЕМА ===== -->
+    <div class="top-bar with-back fade-item visible">
+        <a href="../" class="back-button" aria-label="Назад на главную">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">
+            <i class="fas fa-moon icon-moon"></i>
+            <i class="fas fa-sun icon-sun"></i>
+        </button>
+    </div>
+
+    <!-- ===== ЗАГОЛОВОК ===== -->
+    <header class="glyph-header fade-item visible">
+        <h1>Информация о <button type="button" class="glyph glyph--h1" data-glyph="当" aria-label="Скопировать 当">当</button></h1>
+    </header>
+
+    <!-- ===== HERO: ЭМБЛЕМА + ВОПРОС ===== -->
+    <section class="glyph-hero fade-item">
+        <button type="button" class="glyph glyph-emblem" data-glyph="当" aria-label="Скопировать 当">当</button>
+        <h2><button type="button" class="glyph" data-glyph="当" aria-label="Скопировать 当">当</button> в нике – что значит?</h2>
+    </section>
+
+    <!-- ===== ОСНОВНОЙ ТЕКСТ ===== -->
+    <div class="glyph-text fade-item">
+        <p>
+            Иероглиф <button type="button" class="glyph" data-glyph="当" aria-label="Скопировать 当">当</button> — символ вселенской мудрости.
+            Почему именно <button type="button" class="glyph" data-glyph="当" aria-label="Скопировать 当">当</button>?
+            Буквально <button type="button" class="glyph" data-glyph="当" aria-label="Скопировать 当">当</button> означает момент, настоящий миг.
+            Этот символ напоминает нам о силе «сейчас.
+        </p>
+        <p>
+            <button type="button" class="glyph" data-glyph="当" aria-label="Скопировать 当">当</button> также означает «быть, являться, предназначаться».
+            Мудрецы понимают, что каждый момент уникален, и
+            <button type="button" class="glyph" data-glyph="当" aria-label="Скопировать 当">当</button> напоминает об этом.
+        </p>
+    </div>
+
+    <!-- ===== АКЦЕНТНЫЙ ФИНАЛ ===== -->
+    <div class="glyph-quote fade-item">
+        Добавь <button type="button" class="glyph" data-glyph="当" aria-label="Скопировать 当">当</button> в свой никнейм.
+        Пусть он будет памятником прожитому времени, тишине внутри и той ясности, что всегда С ТОБОЙ .
+    </div>
+
+    <!-- ===== ПОДСКАЗКА ===== -->
+    <div class="copy-hint fade-item">
+        <i class="fa-regular fa-copy" aria-hidden="true"></i>
+        <span>Нажми на <button type="button" class="glyph" data-glyph="当" aria-label="Скопировать 当">当</button> в любом месте поста, чтобы скопировать</span>
+    </div>
+
+    <!-- ===== «НА ГЛАВНУЮ» ===== -->
+    <div class="home-button-wrap fade-item">
+        <a href="../" class="home-button">
+            <i class="fas fa-house"></i> На главную
+        </a>
+    </div>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../base.js"></script>
+<script>
+(function () {
+    'use strict';
+
+    var toast = document.getElementById('toast');
+    var toastTimer = null;
+
+    function showToast(message) {
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+            toast.classList.remove('show');
+        }, 2200);
+    }
+
+    async function copyText(text) {
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+                return true;
+            }
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            return ok;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    document.addEventListener('click', async function (e) {
+        var target = e.target;
+        if (target && target.nodeType !== 1) target = target.parentElement;
+        var btn = (target && target.closest) ? target.closest('.glyph') : null;
+        if (!btn) return;
+
+        e.preventDefault();
+        var value = btn.getAttribute('data-glyph') || '当';
+        var ok = await copyText(value);
+        showToast(ok ? value + ' скопирован' : 'Не удалось скопировать');
+    });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <meta name="theme-color" content="#FF88C2" />
+
+    <title>Город Угольный — Экзистенциальные мемы</title>
+    <meta name="description" content="Город Угольный не прощает ошибок. Архивные материалы о тихом советском городе, Светиле под землёй и правилах выживания в темноте." />
+    <meta property="og:site_name" content="Экзистенциальные мемы" />
+    <meta property="og:title" content="Город Угольный" />
+    <meta property="og:description" content="Город Угольный не прощает ошибок." />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ru_RU" />
+
+    <!-- FAVICON -->
+    <link rel="icon" href="https://i.pinimg.com/280x280_RS/f2/0a/17/f20a1738866cab48647ec757ef4e18cd.jpg" type="image/jpeg" />
+    <link rel="shortcut icon" href="https://i.pinimg.com/280x280_RS/f2/0a/17/f20a1738866cab48647ec757ef4e18cd.jpg" type="image/jpeg" />
+    <link rel="apple-touch-icon" href="https://i.pinimg.com/280x280_RS/f2/0a/17/f20a1738866cab48647ec757ef4e18cd.jpg" />
+
+    <!-- ГЛОБАЛЬНЫЕ СТИЛИ -->
+    <link rel="stylesheet" href="../theme.css" />
+    <link rel="stylesheet" href="../base.css" />
+    <script src="../theme.js"></script>
+
+    <!-- ИКОНКИ + ШРИФТ -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+    /* ============================================================
+       ГОРОД УГОЛЬНЫЙ — уникальные стили поверх base.css
+       .container, .top-bar, .back-button, .theme-toggle,
+       .home-button, .to-top, .fade-item — из base.css
+       ============================================================ */
+
+    .top-bar.with-back { justify-content: space-between; }
+
+    /* ===== ШАПКА ДОСЬЕ ===== */
+    .city-header {
+        margin-bottom: 24px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--divider);
+    }
+    .dossier-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+    }
+    .dossier-meta .status-dot {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .dossier-meta .status-dot::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 8px var(--accent);
+    }
+    .city-header h1 {
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -0.3px;
+        color: var(--text);
+        margin-bottom: 8px;
+    }
+    .city-tagline {
+        font-size: 15px;
+        font-weight: 500;
+        line-height: 1.5;
+        color: var(--text-soft);
+        font-style: italic;
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+    }
+    .city-tagline::before {
+        content: "//";
+        color: var(--accent);
+        font-style: normal;
+        font-weight: 700;
+        letter-spacing: -1px;
+        flex-shrink: 0;
+    }
+
+    /* ===== ОСНОВНОЙ ПОТОК ЛОРА ===== */
+    .lore-body {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+    .lore-lead {
+        background: var(--surface);
+        border: 1px solid var(--surface-border);
+        border-left: 4px solid var(--accent);
+        border-radius: 16px;
+        padding: 16px 18px;
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--text);
+    }
+    .lore-lead strong { color: var(--text-strong); font-weight: 700; }
+
+    .lore-section h2 {
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 1.2;
+        color: var(--text);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .lore-section h2 i {
+        color: var(--accent);
+        font-size: 0.85em;
+        flex-shrink: 0;
+    }
+    .lore-section p {
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--text-soft);
+        margin-bottom: 10px;
+    }
+    .lore-section p:last-child { margin-bottom: 0; }
+    .lore-section p strong {
+        color: var(--text-strong);
+        font-weight: 700;
+    }
+
+    /* ===== ПРЕДУПРЕЖДАЮЩАЯ ПОЛОСА ===== */
+    .warning-strip {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        background: var(--accent-soft);
+        border: 1px dashed var(--accent);
+        border-radius: 16px;
+        padding: 14px 16px;
+        margin: 16px 0 4px;
+    }
+    .warning-strip i {
+        color: var(--accent-strong);
+        font-size: 18px;
+        margin-top: 1px;
+        flex-shrink: 0;
+    }
+    .warning-strip span {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.5;
+        color: var(--text);
+    }
+
+    /* ===== ДВЕ ВЛОЖЕННЫЕ КАРТОЧКИ ===== */
+    .lore-cards {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 4px;
+    }
+    .lore-card {
+        background: var(--surface);
+        border: 1px solid var(--surface-border);
+        border-radius: 16px;
+        padding: 14px 16px;
+    }
+    .lore-card .card-kicker {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent-strong);
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .lore-card p {
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--text-soft);
+        margin: 0;
+    }
+
+    /* ===== ПАМЯТКА / ПРАВИЛА ===== */
+    .rules-box {
+        background: var(--surface);
+        border: 1px solid var(--surface-border);
+        border-radius: 16px;
+        padding: 16px 18px;
+        margin-top: 6px;
+    }
+    .rules-box h3 {
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.3;
+        color: var(--text);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .rules-box h3 i { color: var(--accent); }
+    .rules-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .rules-list li {
+        position: relative;
+        padding-left: 28px;
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--text-soft);
+    }
+    .rules-list li::before {
+        content: "×";
+        position: absolute;
+        left: 6px;
+        top: -1px;
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 18px;
+        line-height: 1.4;
+    }
+    .rules-list li strong {
+        color: var(--text);
+        font-weight: 600;
+    }
+
+    /* ===== НИЖНЯЯ НАВИГАЦИЯ ===== */
+    .home-button-wrap {
+        display: flex;
+        justify-content: center;
+        margin-top: 24px;
+    }
+
+    /* ===== АДАПТИВ ===== */
+    @media (max-width: 500px) {
+        .city-header h1 { font-size: 24px; }
+        .lore-lead { font-size: 15px; padding: 14px 16px; }
+        .lore-section h2 { font-size: 20px; }
+        .lore-section p { font-size: 15px; }
+        .city-tagline { font-size: 14px; }
+        .dossier-meta { font-size: 12px; }
+    }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ===== ШАПКА: НАЗАД + ТЕМА ===== -->
+    <div class="top-bar with-back fade-item visible">
+        <a href="../" class="back-button" aria-label="Назад на главную">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">
+            <i class="fas fa-moon icon-moon"></i>
+            <i class="fas fa-sun icon-sun"></i>
+        </button>
+    </div>
+
+    <!-- ===== ЗАГОЛОВОК ДОСЬЕ ===== -->
+    <header class="city-header fade-item visible">
+        <div class="dossier-meta">
+            <span>Архив · Объект 07</span>
+            <span class="status-dot">Свет погашен</span>
+        </div>
+        <h1>Город Угольный</h1>
+        <p class="city-tagline">Город Угольный не прощает ошибок</p>
+    </header>
+
+    <div class="lore-body">
+
+        <!-- ===== ВНЕШНИЙ ОБЛИК ===== -->
+        <section class="lore-section fade-item">
+            <div class="lore-lead">
+                Старый советский городок посреди ровной пасмурной погоды: панельные дома, хрущёвки,
+                <strong>идеально гладкие дороги</strong> и слишком зелёная трава. На улицах — безупречная
+                чистота и ни одной живой души. Дворники ещё не вышли, коты спят, и только один фонарь
+                во дворе горит насмешливо и упрямо, хотя давно должен был погаснуть.
+            </div>
+            <p style="margin-top: 14px;">
+                Где-то на первом этаже хлопает форточка. Кто-то проходит мимо, не поднимая головы.
+                В подъездах приоткрыты двери квартир: из одних слышится музыка, из других — смех,
+                но за порогом никого нет. Ничего толком не происходит: просто утро, тишина и одинокое
+                ожидание конца.
+            </p>
+        </section>
+
+        <!-- ===== СВЕТИЛО ===== -->
+        <section class="lore-section fade-item">
+            <h2><i class="fa-solid fa-fire-flame-simple"></i> Светило под городом</h2>
+            <p>
+                Под Угольным покоится древнее божественное существо — <strong>Светило</strong>. Оно
+                светится и согревает город зимой, но взамен требует темноты. Летом Светило спит,
+                восстанавливая силы. Зимой оно расходует накопленную энергию на тепло, поэтому в городе
+                не зажигают свет: каждая лишняя искра отнимает драгоценный зимний запас.
+            </p>
+            <div class="warning-strip">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span>Когда Угольный засыпает, не зажигайте даже свечей. Не тратьте зимний запас.</span>
+            </div>
+        </section>
+
+        <!-- ===== ТИШИНА И УКЛАД ===== -->
+        <section class="lore-section fade-item">
+            <h2><i class="fa-solid fa-volume-xmark"></i> Тишина как закон</h2>
+            <p>
+                В Угольном не принято шуметь, светить и выделяться. Жители редко выходят из дома:
+                большинство из них — пенсионеры и молодые одинокие люди на удалённой работе.
+                В дома завозят генераторы, но не включают их. На улицу выходят по необходимости —
+                за продуктами, в церковь или к мосту, под которым пытаются искать счастье, хотя оно
+                всякий раз оказывается под другим.
+            </p>
+            <p>
+                Одинокие подростки чувствуют духовную связь со Светилом и проходят через
+                <strong>просвещение</strong>. А те, кто не уважает Светило — шумит или зажигает лишний
+                огонь, — заболевают сильным жаром. Одни умирают; другие, если вовремя начинают
+                уважать, долго лечатся. Поэтому здесь все боятся и уважают Светило.
+            </p>
+        </section>
+
+        <!-- ===== ДВЕ ЗАМЕТКИ ===== -->
+        <div class="lore-cards">
+            <div class="lore-card fade-item">
+                <div class="card-kicker"><i class="fa-solid fa-water"></i> Наследие трясины</div>
+                <p>
+                    Когда-то на месте города лежало болото. Старожилы верили: кто выберется из трясины —
+                    родился в рубашке и забрал у нечисти своё право на удачу. Болота давно нет,
+                    но кому до этого есть дело?
+                </p>
+            </div>
+            <div class="lore-card fade-item">
+                <div class="card-kicker"><i class="fa-solid fa-rotate"></i> Замкнутый цикл</div>
+                <p>
+                    Иногда кажется, что лучше бы Светило спало всегда — тогда не пришлось бы повторять
+                    цикл снова и снова. Но оно просыпается, и город снова делает вид, что всё нормально.
+                </p>
+            </div>
+        </div>
+
+        <!-- ===== ПОВСЕДНЕВНОСТЬ И ПРИЕЗЖИЕ ===== -->
+        <section class="lore-section fade-item">
+            <h2><i class="fa-solid fa-user-secret"></i> Странности и наивные приезжие</h2>
+            <p>
+                Жители могут всё, что захотят. Но, как ни прискорбно, нет ничего, чего бы они
+                действительно хотели. При этом никто не грустит: это же просто Угольный.
+            </p>
+            <p>
+                Наивным приезжим остаётся один вопрос: почему бы не улыбнуться? Не хочется? А что не так?
+                Неужели кто-то всерьёз думает, что Угольный не отыщет способ развеселить гостя?
+                Проверять это на себе здесь не принято.
+            </p>
+        </section>
+
+        <!-- ===== ПАМЯТКА ===== -->
+        <div class="rules-box fade-item">
+            <h3><i class="fa-solid fa-scroll"></i> Памятка приезжему</h3>
+            <ul class="rules-list">
+                <li><strong>Не включайте свет.</strong> Зимний запас Светила не бесконечен.</li>
+                <li><strong>Не шумите.</strong> Тишина здесь — не вежливость, а форма выживания.</li>
+                <li><strong>Не выделяйтесь.</strong> Стены помнят всех, кто пытался.</li>
+                <li><strong>Слышите смех за приоткрытой дверью?</strong> Не входите. Там пусто.</li>
+                <li><strong>Уезжайте до сумерек.</strong> Или оставайтесь навсегда.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- ===== «НА ГЛАВНУЮ» ===== -->
+    <div class="home-button-wrap fade-item">
+        <a href="../" class="home-button">
+            <i class="fas fa-house"></i> На главную
+        </a>
+    </div>
+
+</div>
+
+<button class="to-top" id="toTop" aria-label="Наверх">
+    <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script src="../base.js"></script>
+
+</body>
+</html>
