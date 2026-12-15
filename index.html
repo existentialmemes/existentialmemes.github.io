@@ -4,17 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
 
-    <title>Экзистенциальные мемы</title>
+    <title>Экзистенциальные мемы 当</title>
     <meta name="description" content="Экзистенциальные мемы — философские мемы, мемная философия, экзистенциальные котлетки и экзистенциальный свэг." />
-    <meta property="og:site_name" content="Экзистенциальные мемы" />
-    <meta property="og:title" content="Экзистенциальные мемы" />
+    <meta property="og:site_name" content="Экзистенциальные мемы 当" />
+    <meta property="og:title" content="Экзистенциальные мемы 当" />
     <meta property="og:description" content="Философские мемы, мемная философия и экзистенциальный свэг." />
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "name": "Экзистенциальные мемы",
+      "name": "Экзистенциальные мемы 当",
       "alternateName": "Existential Memes",
       "url": "https://existentialmemes.github.io/"
     }
@@ -55,6 +55,158 @@
         flex-direction: column;
         gap: 12px;
         margin: 20px 0 24px;
+    }
+
+    /* ===== ИКОНКА-СИМВОЛ 当 ===== */
+    .icon-wrap.char-icon {
+        font-family: 'Roboto Condensed', sans-serif;
+        font-weight: 700;
+        font-size: 20px;
+        line-height: 1;
+    }
+
+    /* ===== КНОПКА ГОРОСКОПА (выделяющаяся, мягкий фиолетово-розовый) ===== */
+    .sections-grid .section-button.horoscope-button {
+        width: 100%;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #8b7bc7 0%, #e08aae 100%);
+        border-color: transparent;
+        color: #fff;
+        box-shadow: 0 10px 26px rgba(139, 123, 199, 0.35);
+    }
+    .sections-grid .section-button.horoscope-button::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
+        transform: translateX(-130%);
+        animation: horoscopeShine 3.6s ease-in-out infinite;
+        pointer-events: none;
+    }
+    @keyframes horoscopeShine {
+        0%, 60% { transform: translateX(-130%); }
+        100% { transform: translateX(130%); }
+    }
+    .sections-grid .section-button.horoscope-button .icon-wrap {
+        background: rgba(255, 255, 255, 0.22);
+        color: #fff;
+    }
+    .sections-grid .section-button.horoscope-button .btn-label,
+    .sections-grid .section-button.horoscope-button .btn-arrow {
+        color: #fff;
+        font-weight: 700;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+    }
+    .sections-grid .section-button.horoscope-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 36px rgba(224, 138, 174, 0.48);
+    }
+    .sections-grid .section-button.horoscope-button:active {
+        transform: scale(0.985);
+    }
+
+    /* ===== МОДАЛЬНОЕ ОКНО ===== */
+    .modal-overlay {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(10, 8, 24, 0.62);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.28s ease, visibility 0.28s ease;
+        z-index: 1000;
+    }
+    .modal-overlay.open {
+        opacity: 1;
+        visibility: visible;
+    }
+    .modal-window {
+        position: relative;
+        width: min(420px, 100%);
+        padding: 30px 22px 24px;
+        border-radius: 24px;
+        background: var(--surface, #ffffff);
+        color: var(--text, #111111);
+        border: 1px solid var(--btn-border, rgba(0, 0, 0, 0.1));
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        text-align: center;
+        transform: translateY(18px) scale(0.96);
+        transition: transform 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    }
+    .modal-overlay.open .modal-window {
+        transform: translateY(0) scale(1);
+    }
+    .modal-close {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 34px;
+        height: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--text-soft, #888888);
+        font-size: 18px;
+        line-height: 1;
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .modal-close:hover {
+        background: var(--btn-bg-hover, rgba(0, 0, 0, 0.06));
+        color: var(--text, #111111);
+        transform: rotate(90deg);
+    }
+    .modal-icon {
+        font-size: 40px;
+        line-height: 1;
+        margin-bottom: 14px;
+        filter: drop-shadow(0 4px 10px rgba(139, 92, 246, 0.45));
+    }
+    .modal-text {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.55;
+        color: var(--text, #111111);
+        font-weight: 500;
+    }
+    .modal-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 20px;
+        padding: 13px 24px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #8b7bc7, #e08aae);
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 16px;
+        letter-spacing: 0.5px;
+        text-decoration: none;
+        box-shadow: 0 10px 24px rgba(224, 138, 174, 0.35);
+        transition: transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .modal-cta:hover {
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 14px 30px rgba(224, 138, 174, 0.5);
+    }
+    .modal-cta:active {
+        transform: scale(0.97);
+    }
+    body.modal-open {
+        overflow: hidden;
     }
 
     /* ===== БЛОК ПОДДЕРЖКИ ===== */
@@ -191,6 +343,8 @@
         .card-item .card-icon.ymoney { font-size: 13px; padding: 1px 5px; min-width: 28px; }
         .card-item .card-label { font-size: 12px; padding: 1px 10px; }
         .card-item .copy-hint { font-size: 14px; margin-left: 0; }
+        .modal-window { padding: 26px 18px 20px; }
+        .modal-text { font-size: 15px; }
     }
     @media (max-width: 400px) {
         .greeting-header { gap: 10px; }
@@ -225,10 +379,10 @@
         <div class="greeting-header">
             <img
                 src="https://i.pinimg.com/280x280_RS/f2/0a/17/f20a1738866cab48647ec757ef4e18cd.jpg"
-                alt="Экзистенциальные мемы"
+                alt="Экзистенциальные мемы 当"
                 class="project-avatar" loading="lazy"
             />
-            <h1>Экзистенциальные мемы</h1>
+            <h1>Экзистенциальные мемы 当</h1>
         </div>
         <div class="desc-text">
             <strong>Экзистенциальные мемы</strong> – лучшее, что с тобой случалось.
@@ -259,6 +413,21 @@
             <span class="btn-label">О проекте</span>
             <span class="btn-arrow"><i class="fa-solid fa-chevron-right"></i></span>
         </a>
+        <a href="https://existentialmemes.github.io/антипеченье" class="section-button fade-item">
+            <span class="icon-wrap"><i class="fa-solid fa-cookie-bite"></i></span>
+            <span class="btn-label">Алина Антипеченье</span>
+            <span class="btn-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+        </a>
+        <a href="https://existentialmemes.github.io/угольный" class="section-button fade-item">
+            <span class="icon-wrap"><i class="fa-solid fa-industry"></i></span>
+            <span class="btn-label">Город Угольный</span>
+            <span class="btn-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+        </a>
+        <a href="https://existentialmemes.github.io/当" class="section-button fade-item">
+            <span class="icon-wrap char-icon">当</span>
+            <span class="btn-label">Информация о 当</span>
+            <span class="btn-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+        </a>
         <a href="https://existentialmemes.github.io/мерч" class="section-button fade-item">
             <span class="icon-wrap"><i class="fa-solid fa-shirt"></i></span>
             <span class="btn-label">Мерч</span>
@@ -269,6 +438,13 @@
             <span class="btn-label">Контакты</span>
             <span class="btn-arrow"><i class="fa-solid fa-chevron-right"></i></span>
         </a>
+
+        <!-- ===== ВЫДЕЛЯЮЩАЯСЯ КНОПКА ГОРОСКОПА ===== -->
+        <button type="button" class="section-button horoscope-button fade-item" id="horoscopeBtn">
+            <span class="icon-wrap">🔮</span>
+            <span class="btn-label">Экзистенциальный гороскоп</span>
+            <span class="btn-arrow"><i class="fa-solid fa-chevron-right"></i></span>
+        </button>
     </div>
 
     <!-- ===== ПОДДЕРЖАТЬ ===== -->
@@ -290,6 +466,22 @@
         </div>
     </div>
 
+</div>
+
+<!-- ===== МОДАЛЬНОЕ ОКНО ГОРОСКОПА ===== -->
+<div class="modal-overlay" id="horoscopeModal" aria-hidden="true">
+    <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="horoscopeModalText">
+        <button type="button" class="modal-close" id="horoscopeClose" aria-label="Закрыть">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="modal-icon">🔮</div>
+        <p class="modal-text" id="horoscopeModalText">
+            Чтобы просвещаться, переходи в нашего бота в телеграме 👇
+        </p>
+        <a class="modal-cta" href="https://t.me/exiswagbot" target="_blank" rel="noopener">
+            🔮ПРОСВЕЩАТЬСЯ🔮
+        </a>
+    </div>
 </div>
 
 <!-- ============================================
@@ -332,6 +524,40 @@
         try { document.execCommand('copy'); callback(); } catch (e) {}
         document.body.removeChild(t);
     }
+
+    /* ===== МОДАЛЬНОЕ ОКНО ГОРОСКОПА ===== */
+    (function () {
+        const openBtn  = document.getElementById('horoscopeBtn');
+        const modal    = document.getElementById('horoscopeModal');
+        const closeBtn = document.getElementById('horoscopeClose');
+
+        if (!openBtn || !modal) return;
+
+        const openModal = () => {
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('modal-open');
+        };
+
+        const closeModal = () => {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('modal-open');
+        };
+
+        openBtn.addEventListener('click', openModal);
+        closeBtn.addEventListener('click', closeModal);
+
+        /* Закрытие по клику на затемнённую область */
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        /* Закрытие по клавише Escape */
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+        });
+    })();
 </script>
 
 </body>

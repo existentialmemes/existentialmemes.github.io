@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
     <meta name="theme-color" content="#FF88C2" />
 
-    <title>Город Угольный — Экзистенциальные мемы</title>
+    <title>Город Угольный - Экзистенциальные мемы</title>
     <meta name="description" content="Город Угольный не прощает ошибок. Архивные материалы о тихом советском городе, Светиле под землёй и правилах выживания в темноте." />
     <meta property="og:site_name" content="Экзистенциальные мемы" />
     <meta property="og:title" content="Город Угольный" />
@@ -32,43 +32,60 @@
 
     <style>
     /* ============================================================
-       ГОРОД УГОЛЬНЫЙ — уникальные стили поверх base.css
+       ГОРОД УГОЛЬНЫЙ - уникальные стили поверх base.css
        .container, .top-bar, .back-button, .theme-toggle,
-       .home-button, .to-top, .fade-item — из base.css
+       .home-button, .to-top, .fade-item - из base.css
        ============================================================ */
 
     .top-bar.with-back { justify-content: space-between; }
+
+    /* Правая группа кнопок в шапке: звук + тема */
+    .top-bar-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    /* ===== КНОПКА ЗВУКА (в стиле .theme-toggle) ===== */
+    .sound-toggle {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--btn-bg);
+        border: 1px solid var(--btn-border);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text);
+        font-size: 17px;
+        flex-shrink: 0;
+        padding: 0;
+        outline: none;
+        transition: background 0.2s ease,
+                    color 0.2s ease,
+                    border-color 0.2s ease,
+                    transform 0.25s ease;
+    }
+    .sound-toggle:hover {
+        background: var(--btn-bg-hover);
+        color: var(--accent-strong);
+        transform: scale(1.06);
+    }
+    .sound-toggle:active { transform: scale(0.94); }
+    .sound-toggle:focus-visible {
+        box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .sound-toggle .icon-on  { display: none; }
+    .sound-toggle .icon-off { display: inline; }
+    .sound-toggle.is-playing .icon-on  { display: inline; }
+    .sound-toggle.is-playing .icon-off { display: none; }
 
     /* ===== ШАПКА ДОСЬЕ ===== */
     .city-header {
         margin-bottom: 24px;
         padding-bottom: 18px;
         border-bottom: 1px solid var(--divider);
-    }
-    .dossier-meta {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        margin-bottom: 12px;
-        font-size: 13px;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--text-muted);
-    }
-    .dossier-meta .status-dot {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-    }
-    .dossier-meta .status-dot::before {
-        content: "";
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--accent);
-        box-shadow: 0 0 8px var(--accent);
     }
     .city-header h1 {
         font-size: 28px;
@@ -140,6 +157,61 @@
     .lore-section p strong {
         color: var(--text-strong);
         font-weight: 700;
+    }
+
+    /* ===== ИЗОБРАЖЕНИЯ ГОРОДА ===== */
+    .city-image {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: 14px auto 0;
+        border-radius: 16px;
+        object-fit: cover;
+        background: var(--surface);
+        opacity: 0;
+        transition: opacity 0.6s ease,
+                    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 0.4s ease;
+        box-shadow: 0 6px 18px -8px var(--card-shadow);
+    }
+    .city-image.loaded { opacity: 1; }
+    @media (hover: hover) {
+        .city-image:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px -12px var(--card-shadow-hover);
+        }
+    }
+    .city-image--square { border-radius: 0; }
+
+    /* Парная сетка для двух картинок */
+    .images-pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 14px;
+    }
+    .images-pair .city-image {
+        margin: 0;
+        height: 100%;
+    }
+
+    /* Fallback, если картинка не загрузилась */
+    .img-fallback {
+        width: 100%;
+        min-height: 180px;
+        margin: 14px auto 0;
+        border-radius: 16px;
+        border: 2px dashed var(--accent);
+        background: var(--accent-soft);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 24px 16px;
+        text-align: center;
+        color: var(--accent);
+        font-size: 14px;
     }
 
     /* ===== ПРЕДУПРЕЖДАЮЩАЯ ПОЛОСА ===== */
@@ -258,7 +330,8 @@
         .lore-section h2 { font-size: 20px; }
         .lore-section p { font-size: 15px; }
         .city-tagline { font-size: 14px; }
-        .dossier-meta { font-size: 12px; }
+        .images-pair { grid-template-columns: 1fr; }
+        .top-bar-actions { gap: 8px; }
     }
     </style>
 </head>
@@ -266,23 +339,26 @@
 
 <div class="container">
 
-    <!-- ===== ШАПКА: НАЗАД + ТЕМА ===== -->
+    <!-- ===== ШАПКА: НАЗАД + ЗВУК + ТЕМА ===== -->
     <div class="top-bar with-back fade-item visible">
         <a href="../" class="back-button" aria-label="Назад на главную">
             <i class="fas fa-arrow-left"></i>
         </a>
-        <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">
-            <i class="fas fa-moon icon-moon"></i>
-            <i class="fas fa-sun icon-sun"></i>
-        </button>
+        <div class="top-bar-actions">
+            <button class="sound-toggle" id="soundToggle" type="button"
+                    aria-label="Включить музыку" aria-pressed="false" title="Включить музыку">
+                <i class="fas fa-volume-xmark icon-off"></i>
+                <i class="fas fa-volume-high icon-on"></i>
+            </button>
+            <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему">
+                <i class="fas fa-moon icon-moon"></i>
+                <i class="fas fa-sun icon-sun"></i>
+            </button>
+        </div>
     </div>
 
     <!-- ===== ЗАГОЛОВОК ДОСЬЕ ===== -->
     <header class="city-header fade-item visible">
-        <div class="dossier-meta">
-            <span>Архив · Объект 07</span>
-            <span class="status-dot">Свет погашен</span>
-        </div>
         <h1>Город Угольный</h1>
         <p class="city-tagline">Город Угольный не прощает ошибок</p>
     </header>
@@ -293,13 +369,24 @@
         <section class="lore-section fade-item">
             <div class="lore-lead">
                 Старый советский городок посреди ровной пасмурной погоды: панельные дома, хрущёвки,
-                <strong>идеально гладкие дороги</strong> и слишком зелёная трава. На улицах — безупречная
+                <strong>идеально гладкие дороги</strong> и слишком зелёная трава. На улицах - безупречная
                 чистота и ни одной живой души. Дворники ещё не вышли, коты спят, и только один фонарь
                 во дворе горит насмешливо и упрямо, хотя давно должен был погаснуть.
             </div>
+
+            <img
+                class="city-image"
+                src="1.jpg"
+                alt="Город Угольный - вид с высоты"
+                loading="lazy"
+                decoding="async"
+                onload="this.classList.add('loaded')"
+                onerror="this.outerHTML='&lt;div class=\'img-fallback\'&gt;⚠️ Картинка 1.jpg не загрузилась&lt;br&gt;Проверьте, что файл лежит рядом с index.html&lt;/div&gt;'"
+            />
+
             <p style="margin-top: 14px;">
                 Где-то на первом этаже хлопает форточка. Кто-то проходит мимо, не поднимая головы.
-                В подъездах приоткрыты двери квартир: из одних слышится музыка, из других — смех,
+                В подъездах приоткрыты двери квартир: из одних слышится музыка, из других - смех,
                 но за порогом никого нет. Ничего толком не происходит: просто утро, тишина и одинокое
                 ожидание конца.
             </p>
@@ -309,11 +396,22 @@
         <section class="lore-section fade-item">
             <h2><i class="fa-solid fa-fire-flame-simple"></i> Светило под городом</h2>
             <p>
-                Под Угольным покоится древнее божественное существо — <strong>Светило</strong>. Оно
+                Под Угольным покоится древнее божественное существо - <strong>Светило</strong>. Оно
                 светится и согревает город зимой, но взамен требует темноты. Летом Светило спит,
                 восстанавливая силы. Зимой оно расходует накопленную энергию на тепло, поэтому в городе
                 не зажигают свет: каждая лишняя искра отнимает драгоценный зимний запас.
             </p>
+
+            <img
+                class="city-image city-image--square"
+                src="2.jpg"
+                alt="Светило - огненная фигура"
+                loading="lazy"
+                decoding="async"
+                onload="this.classList.add('loaded')"
+                onerror="this.outerHTML='&lt;div class=\'img-fallback\'&gt;⚠️ Картинка 2.jpg не загрузилась&lt;br&gt;Проверьте, что файл лежит рядом с index.html&lt;/div&gt;'"
+            />
+
             <div class="warning-strip">
                 <i class="fa-solid fa-triangle-exclamation"></i>
                 <span>Когда Угольный засыпает, не зажигайте даже свечей. Не тратьте зимний запас.</span>
@@ -325,15 +423,37 @@
             <h2><i class="fa-solid fa-volume-xmark"></i> Тишина как закон</h2>
             <p>
                 В Угольном не принято шуметь, светить и выделяться. Жители редко выходят из дома:
-                большинство из них — пенсионеры и молодые одинокие люди на удалённой работе.
-                В дома завозят генераторы, но не включают их. На улицу выходят по необходимости —
+                большинство из них - пенсионеры и молодые одинокие люди на удалённой работе.
+                В дома завозят генераторы, но не включают их. На улицу выходят по необходимости -
                 за продуктами, в церковь или к мосту, под которым пытаются искать счастье, хотя оно
                 всякий раз оказывается под другим.
             </p>
-            <p>
+
+            <div class="images-pair">
+                <img
+                    class="city-image"
+                    src="3.jpg"
+                    alt="Дома и небо над Угольным"
+                    loading="lazy"
+                    decoding="async"
+                    onload="this.classList.add('loaded')"
+                    onerror="this.outerHTML='&lt;div class=\'img-fallback\'&gt;⚠️ Картинка 3.jpg не загрузилась&lt;br&gt;Проверьте, что файл лежит рядом с index.html&lt;/div&gt;'"
+                />
+                <img
+                    class="city-image"
+                    src="4.jpg"
+                    alt="Тёмные окна панельного дома"
+                    loading="lazy"
+                    decoding="async"
+                    onload="this.classList.add('loaded')"
+                    onerror="this.outerHTML='&lt;div class=\'img-fallback\'&gt;⚠️ Картинка 4.jpg не загрузилась&lt;br&gt;Проверьте, что файл лежит рядом с index.html&lt;/div&gt;'"
+                />
+            </div>
+
+            <p style="margin-top: 14px;">
                 Одинокие подростки чувствуют духовную связь со Светилом и проходят через
-                <strong>просвещение</strong>. А те, кто не уважает Светило — шумит или зажигает лишний
-                огонь, — заболевают сильным жаром. Одни умирают; другие, если вовремя начинают
+                <strong>просвещение</strong>. А те, кто не уважает Светило - шумит или зажигает лишний
+                огонь, - заболевают сильным жаром. Одни умирают; другие, если вовремя начинают
                 уважать, долго лечатся. Поэтому здесь все боятся и уважают Светило.
             </p>
         </section>
@@ -343,7 +463,7 @@
             <div class="lore-card fade-item">
                 <div class="card-kicker"><i class="fa-solid fa-water"></i> Наследие трясины</div>
                 <p>
-                    Когда-то на месте города лежало болото. Старожилы верили: кто выберется из трясины —
+                    Когда-то на месте города лежало болото. Старожилы верили: кто выберется из трясины -
                     родился в рубашке и забрал у нечисти своё право на удачу. Болота давно нет,
                     но кому до этого есть дело?
                 </p>
@@ -351,7 +471,7 @@
             <div class="lore-card fade-item">
                 <div class="card-kicker"><i class="fa-solid fa-rotate"></i> Замкнутый цикл</div>
                 <p>
-                    Иногда кажется, что лучше бы Светило спало всегда — тогда не пришлось бы повторять
+                    Иногда кажется, что лучше бы Светило спало всегда - тогда не пришлось бы повторять
                     цикл снова и снова. Но оно просыпается, и город снова делает вид, что всё нормально.
                 </p>
             </div>
@@ -376,7 +496,7 @@
             <h3><i class="fa-solid fa-scroll"></i> Памятка приезжему</h3>
             <ul class="rules-list">
                 <li><strong>Не включайте свет.</strong> Зимний запас Светила не бесконечен.</li>
-                <li><strong>Не шумите.</strong> Тишина здесь — не вежливость, а форма выживания.</li>
+                <li><strong>Не шумите.</strong> Тишина здесь - не вежливость, а форма выживания.</li>
                 <li><strong>Не выделяйтесь.</strong> Стены помнят всех, кто пытался.</li>
                 <li><strong>Слышите смех за приоткрытой дверью?</strong> Не входите. Там пусто.</li>
                 <li><strong>Уезжайте до сумерек.</strong> Или оставайтесь навсегда.</li>
@@ -398,7 +518,150 @@
     <i class="fa-solid fa-arrow-up"></i>
 </button>
 
+<!-- ===== ФОНОВАЯ МУЗЫКА (повтор с плавным затуханием) ===== -->
+<audio id="bgMusic" src="ugolny.mp3" preload="auto"></audio>
+
 <script src="../base.js"></script>
+<script>
+(function () {
+    'use strict';
+
+    var audio = document.getElementById('bgMusic');
+    var btn = document.getElementById('soundToggle');
+    if (!audio || !btn) return;
+
+    var TARGET_VOLUME = 0.5;   // общая громкость
+    var FADE_IN = 1.5;         // секунд - плавное нарастание в начале
+    var FADE_OUT = 1.5;        // секунд - плавное затухание перед обрезкой
+    var CUT_END = 5;           // секунд - последние 5 секунд трека не играем
+
+    audio.loop = false;        // повтором управляем сами
+    audio.volume = 0;
+
+    var restarting = false;
+
+    function setPlaying(playing) {
+        btn.classList.toggle('is-playing', playing);
+        btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+        btn.setAttribute('aria-label', playing ? 'Выключить музыку' : 'Включить музыку');
+        btn.title = playing ? 'Выключить музыку' : 'Включить музыку';
+    }
+
+    /* Точка, в которой трек перезапускается: duration - 5 секунд */
+    function getEndPlay(duration) {
+        if (!duration || isNaN(duration) || !isFinite(duration)) return 0;
+        var endPlay = duration - CUT_END;
+        if (endPlay <= 0) endPlay = duration; // для очень коротких треков
+        return endPlay;
+    }
+
+    function computeVolume() {
+        var d = audio.duration;
+        if (!d || isNaN(d) || !isFinite(d)) return TARGET_VOLUME;
+
+        var t = audio.currentTime;
+        var endPlay = getEndPlay(d);
+        var vol = TARGET_VOLUME;
+
+        if (t < FADE_IN && endPlay > FADE_IN) {
+            // плавное нарастание в начале
+            vol = TARGET_VOLUME * (t / FADE_IN);
+        } else if (t > endPlay - FADE_OUT && t < endPlay) {
+            // плавное затухание перед обрезкой
+            var remain = endPlay - t;
+            vol = TARGET_VOLUME * Math.max(0, remain / FADE_OUT);
+        }
+
+        if (vol < 0) vol = 0;
+        if (vol > TARGET_VOLUME) vol = TARGET_VOLUME;
+        return vol;
+    }
+
+    function updateVolume() {
+        audio.volume = computeVolume();
+    }
+
+    function checkRestart() {
+        if (restarting) return;
+        var d = audio.duration;
+        if (!d || isNaN(d) || !isFinite(d)) return;
+
+        var endPlay = getEndPlay(d);
+        if (audio.currentTime >= endPlay) {
+            restarting = true;
+            audio.currentTime = 0;
+            audio.volume = 0;
+            var p = audio.play();
+            if (p && p.then) {
+                p.then(function () { restarting = false; })
+                 .catch(function () { restarting = false; });
+            } else {
+                restarting = false;
+            }
+        }
+    }
+
+    /* Обновляем громкость и проверяем точку обрезки каждые 50 мс,
+       пока музыка играет */
+    setInterval(function () {
+        if (!audio.paused) {
+            updateVolume();
+            checkRestart();
+        }
+    }, 50);
+
+    audio.addEventListener('timeupdate', function () {
+        if (!audio.paused) updateVolume();
+    });
+
+    function tryPlay() {
+        audio.volume = computeVolume();
+        var p = audio.play();
+        if (p && p.then) {
+            p.then(function () { setPlaying(true); })
+             .catch(function () { setPlaying(false); });
+        } else {
+            setPlaying(!audio.paused);
+        }
+    }
+
+    btn.addEventListener('click', function () {
+        if (audio.paused) {
+            tryPlay();
+        } else {
+            audio.pause();
+            setPlaying(false);
+        }
+    });
+
+    audio.addEventListener('play',  function () { setPlaying(true);  });
+    audio.addEventListener('pause', function () { setPlaying(false); });
+
+    /* Если трек всё же дошёл до конца (например, очень короткий) - перезапуск */
+    audio.addEventListener('ended', function () {
+        audio.currentTime = 0;
+        audio.volume = 0;
+        tryPlay();
+    });
+
+    /* Автозапуск: пробуем сразу; если браузер не разрешает -
+       запускаем при первом действии пользователя */
+    tryPlay();
+
+    function firstGesture(e) {
+        var isSoundBtn = e && e.target && e.target.closest && e.target.closest('#soundToggle');
+        if (!isSoundBtn && audio.paused) {
+            tryPlay();
+        }
+        document.removeEventListener('click', firstGesture);
+        document.removeEventListener('keydown', firstGesture);
+        document.removeEventListener('touchstart', firstGesture);
+    }
+    document.addEventListener('click', firstGesture);
+    document.addEventListener('keydown', firstGesture);
+    document.addEventListener('touchstart', firstGesture);
+})();
+</script>
 
 </body>
 </html>
